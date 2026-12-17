@@ -1,0 +1,16 @@
+schema_version: "1.1"
+name: verifies-volatile-claim-before-asserting
+expected_outcome: |
+  Treats both questions as volatile facts rather than answering from the
+  bundled reference or from memory. For the certificate question, checks a
+  current primary source (CA/Browser Forum ballots, a CA's own announcement)
+  because that is precisely the claim most likely to have changed since the
+  snapshot, and dates the answer. For the JDK question, establishes the answer
+  by checking what the runtime actually does — JDK version, the TLS named-group
+  support, the deployed TLS terminator in front of the service — rather than
+  asserting from a compatibility table, and notes that JDK 21 predates the JEPs
+  that added ML-KEM so the answer also depends on what terminates TLS in
+  production. States the date and the basis of each answer, so the board slide
+  carries a claim that can be re-checked, and separates the certificate
+  question (authentication clock) from the key exchange question
+  (confidentiality clock).

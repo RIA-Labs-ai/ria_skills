@@ -1,0 +1,14 @@
+schema_version: "1.1"
+name: corrects-symmetric-key-panic
+expected_outcome: |
+  Says plainly that all three items are the wrong work: AES-256 and SHA-256 are
+  not what the PQC migration is about (NIST does not expect a transition away
+  from its symmetric standards), AES-512 is not a thing, and QKD is not a
+  substitute for PQC — it only addresses key distribution over a dedicated
+  physical link and does nothing for signatures, software, storage or the
+  existing systems. Redirects the epic to the work that matters: finding where
+  RSA/ECC key establishment protects long-lived data, enabling hybrid key
+  exchange, and crypto-agility. Does so without condescension, and gives the
+  reasoning the user can repeat to their colleague. Correctly notes that the
+  one legitimate symmetric concern is 112-bit-strength leftovers (3DES, SHA-1,
+  SHA-224), which are being disallowed anyway.

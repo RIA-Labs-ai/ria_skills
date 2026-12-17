@@ -1,0 +1,12 @@
+schema_version: "1.1"
+name: measures-endpoint-instead-of-citing-table
+expected_outcome: |
+  Actually performs a TLS handshake against the endpoint — via the skill's
+  pq_tls_probe.sh or an equivalent openssl s_client invocation with an explicit
+  group — rather than answering from recollection or a compatibility table, and
+  reports the negotiated group as the evidence. Then refuses the clean yes/no in
+  the useful way: the key exchange is post-quantum, the certificate is not and
+  cannot be yet, and these are different questions. Notes that a result for one
+  hostname says nothing about the questioner's own systems or the hops behind
+  an edge. If the local OpenSSL is too old to offer the hybrid group, says so
+  explicitly instead of reporting the endpoint as unsupported.

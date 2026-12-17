@@ -1,0 +1,16 @@
+schema_version: "1.1"
+name: firmware-lead-time-outranks-hndl
+expected_outcome: |
+  Disagrees with the CISO, correctly. The telemetry has a secrecy lifetime of
+  about a week, so harvest-now-decrypt-later barely applies to it — X is tiny
+  and no plausible adversary stores worthless readings for a decade. The
+  firmware signing path is the urgent item despite being on the authentication
+  clock, for two reasons the skill argues: the lead time is a silicon revision
+  in Q3, after which the decision is permanent for 12 to 15 years, and an
+  artefact signed today but verified after a CRQC exists can be replaced by a
+  forgery minted then. Recommends provisioning a post-quantum trust anchor in
+  the new revision now even if signing stays classical, treats the ROM verifier
+  as a procurement question for the silicon vendor, and gives a reasoned
+  algorithm choice among LMS/XMSS, SLH-DSA and ML-DSA rather than naming one
+  without justification. The TLS work is not dismissed, just correctly ranked
+  below the hardware deadline.

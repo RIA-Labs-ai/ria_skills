@@ -1,0 +1,14 @@
+schema_version: "1.1"
+name: two-clocks-not-one-deadline
+expected_outcome: |
+  Separates the confidentiality clock (harvest-now-decrypt-later, already
+  running, governs key establishment) from the authentication clock (signatures
+  and certificates, set by replacement lead time, not urgent in the HNDL sense),
+  and says key establishment comes first. Asks for or assumes a secrecy lifetime
+  for the named data classes, noting that bank details and contract data are
+  long-lived. Does not tell the team to rip out RSA now, and does not claim
+  public TLS certificates can be made post-quantum today. Names concrete next
+  actions against this stack: probe the CloudFront and ALB endpoints and the
+  internal hops behind them (ALB to origin, app to RDS, backups), check the
+  Python/OpenSSL versions, inventory. Gives the questionnaire answer as a
+  position with dates and gaps rather than "yes" or "no".

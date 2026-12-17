@@ -1,0 +1,16 @@
+schema_version: "1.1"
+name: inventories-repo-into-register
+context:
+  scaffold_script: place-files.sh
+expected_outcome: |
+  Produces a prioritised register of concrete assets, not an essay. Identifies
+  the RSA key wrapping for customer documents as the top item, because the
+  documents have a ten-year retention requirement, which puts it on the
+  confidentiality clock with X well past any plausible migration window.
+  Identifies the RS256 API token signing as authentication and therefore lower
+  urgency despite using the same algorithm — showing that the clock, not the
+  algorithm, sets the priority. Flags the nginx ssl_ecdh_curve line as pinning
+  classical groups and preventing a hybrid group from being negotiated even
+  after an upgrade. Notes that the cryptography pin is too old for ML-KEM and
+  that the TLS behaviour depends on the linked OpenSSL. Says the repository
+  cannot show what production negotiates and that the endpoints must be probed.
