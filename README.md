@@ -34,8 +34,8 @@ It ships four tools that measure rather than assert:
 Copy the skill into your personal or project skills directory:
 
 ```bash
-git clone https://github.com/RIA-Labs-ai/ria_skills.git
-cp -R ria_skills/skills/pqc-readiness ~/.claude/skills/
+git clone https://github.com/RIA-Labs-ai/security-skills.git
+cp -R security-skills/skills/pqc-readiness ~/.claude/skills/
 ```
 
 Project-scoped instead: copy it to `.claude/skills/` in the repository.
